@@ -29,7 +29,7 @@ Encapsula TUDO que foi aprendido em 2026-07-17 (ver ~/projetos/agnes-nei/NOTAS-A
     - narracao PRIMEIRO: a duracao da fala define os seconds de cada clipe
     - fala > 12 s: o clipe fica em 12 s e a montagem congela o ultimo quadro (tpad)
 """
-import base64, json, math, os, subprocess, time, urllib.request, urllib.error
+import base64, datetime, json, math, os, subprocess, sys, time, urllib.request, urllib.error
 
 def _acha_env():
     """AGNES_ENV, ou ~/projetos/agnes-nei/.env, ou ../agnes-nei/.env ao lado do projeto (ex.: /opt/agnes na VPS)."""
@@ -41,10 +41,132 @@ def _acha_env():
     return os.path.expanduser('~/projetos/agnes-nei/.env')
 
 
-KEY = os.environ.get('AGNES_API_KEY')
-for line in (open(_acha_env()) if not KEY else []):
-    if line.startswith('AGNES_API_KEY='):
-        KEY = line.strip().split('=', 1)[1]
+# ---------- Chaves Agnes: ordem de fallback (FREE primeiro, PAGA por último) ----------
+# B/C = Free/Default (pool gratuito da conta, R$0, cota diária).
+# AGNES_API_TOKEN_PLAN_KEY = chave PAGA (Token Plan; cota mensal, 500 s/dia de vídeo).
+# A ordem é por TAG de custo: todas as free em primeiro, a paga só quando as free falharem.
+_SLOTS = (
+    ('AGNES_API_KEY_B',        'free'),
+    ('AGNES_API_KEY_C',        'free'),
+    ('AGNES_API_TOKEN_PLAN_KEY', 'paid'),
+    ('AGNES_API_KEY',          'free'),   # legado: se existir, entra como free
+)
+
+def _parse_env(p):
+    """Lê um .env e devolve {NOME: valor} (valor sem aspas, nome exato)."""
+    out = {}
+    if not os.path.exists(p):
+        return out
+    for line in open(p):
+        line = line.strip()
+        if not line or line.startswith('#') or '=' not in line:
+            continue
+        name, _, val = line.partition('=')
+        out[name.strip()] = val.strip().strip('"').strip("'")
+    return out
+
+_env = _parse_env(_acha_env())
+
+def _keys():
+    """Lista de (valor, tag) em ordem de uso: free primeiro, paid por último. Deduplica valores."""
+    out = []
+    for name, tag in _SLOTS:
+        v = _env.get(name) or os.environ.get(name)
+        if v:
+            out.append((v, tag))
+    seen, uniq = set(), []
+    for v, t in out:
+        if v not in seen:
+            seen.add(v); uniq.append((v, t))
+    return uniq
+
+_KEYS = _keys()
+KEY = _KEYS[0][0] if _KEYS else None   # compat: a 1ª na ordem de uso (B, free, hoje)
+
+# ---------- Tetos diários de cota ----------
+def _int_var(name, default):
+    try:
+        return int(_env.get(name) or os.environ.get(name) or default)
+    except (TypeError, ValueError):
+        return default
+
+AGNES_DAILY_LIMIT   = _int_var('AGNES_DAILY_LIMIT', 3000)      # teto de chamadas/dia por chave
+AGNES_VIDEO_SEC_LIMIT = _int_var('AGNES_VIDEO_SEC_LIMIT', 480) # teto de s/dia de vídeo (cota Token Plan = 500 s; folga 20 s)
+
+# ---------- Contador de uso por dia (persistido em usage.json) ----------
+def _usage_path():
+    """usage.json fica AO LADO do .env (C:\\Users\\flori\\Arckhé\\Adaptados\\usage.json)."""
+    p = os.path.dirname(_acha_env())
+    return os.path.join(p, 'usage.json')
+
+def _today():
+    return datetime.date.today().isoformat()
+
+def _load_usage():
+    p = _usage_path()
+    if not os.path.exists(p):
+        return {}
+    try:
+        d = json.load(open(p))
+        if d.get('date') != _today():
+            # virou dia: zera contadores (mantém só a data)
+            return {'date': _today(), 'keys': {}}
+        return d
+    except Exception:
+        return {}
+
+def _usage():
+    global _USAGE
+    if '_USAGE' not in globals():
+        _USAGE = _load_usage()
+        _USAGE.setdefault('keys', {})
+    return _USAGE
+
+def _save_usage():
+    p = _usage_path()
+    json.dump(_usage(), open(p, 'w'), indent=2)
+
+def _record(key, kind, amount=1):
+    """Registra uso da chave no uso.json. kind: 'img' | 'vid' | 'text'."""
+    u = _usage()
+    d = _today()
+    k = key[:16]   # chave curta como id
+    rec = u['keys'].setdefault(k, {})
+    if rec.get('date') != d:
+        rec.update({'date': d, 'imgs': 0, 'vids_s': 0, 'texts': 0})
+    if kind == 'img':
+        rec['imgs'] = rec.get('imgs', 0) + amount
+    elif kind == 'vid':
+        rec['vids_s'] = rec.get('vids_s', 0) + int(amount)
+    elif kind == 'text':
+        rec['texts'] = rec.get('texts', 0) + amount
+    _save_usage()
+
+def _chave_disponivel(key):
+    """Checa se a chave ainda tem cota diária (sem chamar a API)."""
+    u = _usage()
+    rec = u['keys'].get(key[:16], {})
+    if rec.get('date') != _today():
+        return True   # virou dia, zerado
+    # cota de vídeo (só importa pra chave paga, mas o teto é global)
+    if rec.get('vids_s', 0) >= AGNES_VIDEO_SEC_LIMIT:
+        return False
+    # cota total de chamadas
+    total = rec.get('imgs', 0) + rec.get('texts', 0)
+    if total >= AGNES_DAILY_LIMIT:
+        return False
+    return True
+
+def _resumo_uso():
+    u = _usage()
+    lines = []
+    for k, r in u.get('keys', {}).items():
+        if r.get('date') != _today():
+            continue
+        total = r.get('imgs', 0) + r.get('texts', 0)
+        lines.append(f'  {k}…  imgs={r.get("imgs",0):>4}  vids={r.get("vids_s",0):>4}s  '
+                     f'texts={r.get("texts",0):>4}  total={total}/{AGNES_DAILY_LIMIT}')
+    return '\n'.join(lines) if lines else '  (vazio)'
 IMG_API = 'https://apihub.agnes-ai.com/v1/images/generations'
 VID_API = 'https://apihub.agnes-ai.com/v1/videos'
 VID_GET = 'https://apihub.agnes-ai.com/v1/videos/'   # 2.5: /v1/videos/<id> (o /agnesapi do v2.0 da 404)
@@ -61,17 +183,77 @@ MESMO = ('Keep exactly the same characters as in the reference images: same face
          'same eye color, same clothes, same proportions.')
 
 
-def _post(url, body, timeout=400):
-    r = urllib.request.Request(url, data=json.dumps(body).encode())
-    r.add_header('Authorization', 'Bearer ' + KEY)
-    r.add_header('Content-Type', 'application/json')
-    return json.loads(urllib.request.urlopen(r, timeout=timeout).read())
+def _rota(chave, tag, i, n):
+    """Marca qual chave está sendo usada (loga explicitamente quando entra a PAGA)."""
+    label = 'PAGA' if tag == 'paid' else 'FREE'
+    print(f'    chave {label} ({chave[:10]}… [{i+1}/{n}]', flush=True)
+
+
+def _post(url, body, timeout=400, kind=None, amount=1):
+    """POST com fallback por chave.
+
+    kind: 'img' | 'vid' | 'text' — usado pra registrar em usage.json.
+    amount: pra vídeo é a quantidade de SEGUNDOS gerados (ex.: 12); pra imagem/texto é 1.
+    Em 401/429/503: rola pra próxima chave. Se todas falharem: levanta com resumo.
+    """
+    global _KEYS
+    last_err = None
+    n = len(_KEYS)
+    for i, (k, tag) in enumerate(_KEYS):
+        # Teto de cota (local, sem chamar a API): se estourou, pula sem gastar
+        if not _chave_disponivel(k):
+            label = 'PAGA' if tag == 'paid' else 'FREE'
+            print(f'    chave {label} ({k[:10]}…) sem cota diária -> próxima', flush=True)
+            continue
+        _rota(k, tag, i, n)
+        try:
+            r = urllib.request.Request(url, data=json.dumps(body).encode())
+            r.add_header('Authorization', 'Bearer ' + k)
+            r.add_header('Content-Type', 'application/json')
+            d = json.loads(urllib.request.urlopen(r, timeout=timeout).read())
+            _record(k, kind, amount)
+            return d
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (401, 429, 503) and i < n - 1:
+                print(f'    HTTP {e.code} -> tentando próxima', flush=True)
+                continue
+            raise
+    # Todas as chaves estouraram (ou falharam)
+    if last_err is None:
+        print('❌ NENHUMA chave Agnes disponível (todas acima do teto diário).', flush=True)
+        print(_resumo_uso(), flush=True)
+        print('Aguarde a virada de dia (cota free) ou o reset do window 5h (cota paga).', flush=True)
+        sys.exit(2)
+    raise last_err
 
 
 def _get(url, timeout=120):
-    r = urllib.request.Request(url)
-    r.add_header('Authorization', 'Bearer ' + KEY)
-    return json.loads(urllib.request.urlopen(r, timeout=timeout).read())
+    """GET com fallback por chave (mesmo padrão de _post, mas sem kind/amount)."""
+    global _KEYS
+    last_err = None
+    n = len(_KEYS)
+    for i, (k, tag) in enumerate(_KEYS):
+        if not _chave_disponivel(k):
+            label = 'PAGA' if tag == 'paid' else 'FREE'
+            print(f'    chave {label} ({k[:10]}…) sem cota diária -> próxima', flush=True)
+            continue
+        _rota(k, tag, i, n)
+        try:
+            r = urllib.request.Request(url)
+            r.add_header('Authorization', 'Bearer ' + k)
+            return json.loads(urllib.request.urlopen(r, timeout=timeout).read())
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (401, 429, 503) and i < n - 1:
+                print(f'    HTTP {e.code} -> tentando próxima', flush=True)
+                continue
+            raise
+    if last_err is None:
+        print('❌ NENHUMA chave Agnes disponível (todas acima do teto diário).', flush=True)
+        print(_resumo_uso(), flush=True)
+        sys.exit(2)
+    raise last_err
 
 
 def dur(p):
@@ -94,7 +276,7 @@ def gerar_imagem(dest, prompt, refs=None, tentativas=5):
         body['extra_body']['image'] = refs
     for t in range(1, tentativas + 1):
         try:
-            d = _post(IMG_API, body)
+            d = _post(IMG_API, body, kind='img', amount=1)   # registra 1 imagem no uso.json
             u = d['data'][0]['url']
             b = urllib.request.urlopen(u, timeout=180).read()
             open(dest, 'wb').write(b)
@@ -102,6 +284,8 @@ def gerar_imagem(dest, prompt, refs=None, tentativas=5):
             w, h = struct.unpack('>II', b[16:24])
             print(f'  [{os.path.basename(dest)}] {w}x{h} {len(b)//1024}KB · {len(refs) if refs else 0} refs', flush=True)
             return u
+        except SystemExit:
+            raise
         except Exception as e:
             print(f'    falha {t}: {str(e)[:80]}', flush=True)
             time.sleep(4 * t)
@@ -121,12 +305,16 @@ def gerar_video(dest, kf_a, kf_b, prompt, frames, tentativas=6):
             'size': '720P', 'aspect_ratio': ASPECT, 'first_frame': kf_a}
     if kf_b:
         body['last_frame'] = kf_b
+    seg = int(body['seconds'])
     vid = None
     for t in range(1, tentativas + 1):
         try:
-            d = _post(VID_API, body, timeout=300)
+            d = _post(VID_API, body, timeout=300, kind='vid', amount=seg)   # registra SEGUNDOS no uso.json
             vid = d.get('id') or d.get('task_id') or d.get('video_id')
             break
+        except SystemExit:
+            # _post abortou (todas as chaves estouraram o teto diário) -> para o pipeline
+            raise
         except urllib.error.HTTPError as e:
             msg = e.read()[:120].decode(errors='ignore')
             print(f'    HTTP {e.code}: {msg}', flush=True)
@@ -176,7 +364,7 @@ def narrar(dest, texto, voz='bella', ref_dir='/home/nmaldaner/projetos/timesmkt3
     import uuid
     ref = f'{ref_dir}/{voz}.wav'
     cfg = {'text': texto, 'engine': 'chatterbox', 'voice': voz, 'lang': 'pt'}
-    b = '----inema' + uuid.uuid4().hex
+    b = '----arckhe' + uuid.uuid4().hex
     partes = [f'--{b}\r\nContent-Disposition: form-data; name="config_json"\r\n\r\n{json.dumps(cfg)}\r\n'.encode(),
               f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="{voz}.wav"\r\n'
               f'Content-Type: audio/wav\r\n\r\n'.encode() + open(ref, 'rb').read() + b'\r\n',

@@ -3,7 +3,7 @@
 HistÃ³ria â†’ filme animado narrado via **Agnes AI** (custo US$ 0). VocÃª dÃ¡ o conto e os
 personagens; o pipeline devolve o MP4 narrado.
 
-Guia: https://inematds.github.io/videos-agnes/guia/ Â· Skills: `videos-agnes` (filme) e `imagens-agnes` (imagem avulsa).
+Guia: https://linnoff88-dev.github.io/arckhe-videos-agnes/guia/ Â· Skills: `videos-agnes` (filme) e `imagens-agnes` (imagem avulsa).
 
 ```bash
 python3 rodar.py exemplo          # gera o filme de exemplo (Ã¢ncorasâ†’cenasâ†’narraÃ§Ã£oâ†’clipesâ†’montagemâ†’Telegram)
@@ -21,8 +21,8 @@ python3 imagem_video.py arte.png --segundos 15 --proporcao 1:1 --saida ~/projeto
 
 ## Exemplo: imagem â†’ vÃ­deo de 15 s (2026-10-13)
 
-Arte de anÃºncio do INEMA.CLUB (1:1) virou vÃ­deo de 15 s â€” ver [`exemplos/imagem-para-video/`](exemplos/imagem-para-video/)
-e o vÃ­deo no [guia](https://inematds.github.io/videos-agnes/guia/#exemplos).
+Arte de anÃºncio da ArckhÃ© (1:1) virou vÃ­deo de 15 s â€” ver [`exemplos/imagem-para-video/`](exemplos/imagem-para-video/)
+e o vÃ­deo no [guia](https://linnoff88-dev.github.io/arckhe-videos-agnes/guia/#exemplos).
 Como o 2.5-flash faz no mÃ¡ximo 12 s, o `imagem_video.py` gera clipes que **comeÃ§am e terminam na prÃ³pria
 imagem** (`first_frame` = `last_frame`), o Ãºltimo termina livre, e emenda tudo: a costura nÃ£o aparece.
 Texto, logo e tela do celular ficaram firmes. Medido: ~25 min de fila por clipe, 3Ã— `503 video_queue_full`
