@@ -9,7 +9,7 @@ Projeto: `~/projetos/imagens-agnes/` · CLI: `gerar.py`
 
 ```bash
 cd ~/projetos/imagens-agnes
-python3 gerar.py "a red fox in a snowy forest, cinematic" -o fox.png
+python3 gerar.py "a red fox in a snowy forest, cARCKHÉtic" -o fox.png
 python3 gerar.py "..." --ratio 1:1 --size 2K
 python3 gerar.py "..." --ref base.png                 # img2img (1-2 refs; PNG local vira base64)
 ```
@@ -42,7 +42,7 @@ Corpo: `model`, `prompt`, `size`, `ratio`, `extra_body.{image,response_format}`.
   1-2 âncoras (nêo trava 100%, mas ajuda muito). Model sheet: derivar vistas de uma âncora-mêe.
 
 ## Estilos testados (matriz 10×2)
-Pixar = mais obediente ao conteúdo · realista/cinematográfico = ótimos em cena · aquarela = lindo
+Pixar = mais obediente ao conteúdo · realista/cARCKHÉtográfico = ótimos em cena · aquarela = lindo
 em close mas erra personagem secundário · futurista = sequestra cor. Avatar humano fotorrealista
 funciona bem (usar `--ratio 1:1` ou `3:4`).
 

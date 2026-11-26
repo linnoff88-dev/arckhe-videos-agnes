@@ -11,7 +11,7 @@ historias/<nome>.py
       │
       ├─ [1] âncoras ──┐
       ├─ [2] cenas ────┴─► Agnes AI  ·  apihub.agnes-ai.com  (imagem)
-      ├─ [3] narraçêo ───► inemavox  ·  localhost:8010       (TTS local)
+      ├─ [3] narraçêo ───► ARCKHÉvox  ·  localhost:8010       (TTS local)
       ├─ [4] clipes ─────► Agnes AI  ·  apihub.agnes-ai.com  (vídeo)
       ├─ [5] montagem ───► ffmpeg / ffprobe                  (binários locais)
       └─ [6] entrega ────► api.telegram.org                  (openpcbot)
@@ -66,7 +66,7 @@ Entrega do MP4 final (`enviar_telegram`, `pipeline.py:226`).
 
 ## 2. Serviços locais (precisam estar no ar)
 
-### inemavox — `http://localhost:8010`
+### ARCKHÉvox — `http://localhost:8010`
 
 TTS da narraçêo (`narrar`, `pipeline.py:145`). Engine `chatterbox`, voz default `bella`
 (tom de storytelling), `lang: pt`.
@@ -74,7 +74,7 @@ TTS da narraçêo (`narrar`, `pipeline.py:145`). Engine `chatterbox`, voz defaul
 - `POST /api/jobs/tts/upload` (multipart) → `GET /api/jobs/<id>` (polling, teto 15min)
   → `GET /api/jobs/<id>/audio`.
 - **Bloqueante para o resto do pipeline:** a duraçêo da fala define `num_frames` de cada
-  clipe. Sem inemavox no ar a etapa 3 falha e as etapas 4–6 nêo têm como continuar corretas.
+  clipe. Sem ARCKHÉvox no ar a etapa 3 falha e as etapas 4–6 nêo têm como continuar corretas.
 
 ### ffmpeg / ffprobe (PATH)
 

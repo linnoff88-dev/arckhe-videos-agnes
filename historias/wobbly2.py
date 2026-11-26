@@ -11,7 +11,7 @@ WOBBLY = ('Wobbly, a small floppy yellow rag-doll character with a round head, b
           'thin wobbly arms and legs, clumsy and goofy')
 BOB = ("Bob, Wobbly's friend, a small blue rag-doll character with a round head, a friendly grin, stitched seams")
 ROBO = 'a small lost broken robot with one wheel, a cracked screen face, sparks, cute and sad'
-STYLE = ('Pixar-style 3D animated feature film render, bright colorful playful world, soft cinematic '
+STYLE = ('Pixar-style 3D animated feature film render, bright colorful playful world, soft cARCKHÉtic '
          'lighting, warm saturated colors, comedic')
 
 ANCORAS = []   # reusadas do filme 1 (anc-wobbly, anc-bob) — semeadas no estado.json

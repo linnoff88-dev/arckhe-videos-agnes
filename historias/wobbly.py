@@ -13,7 +13,7 @@ WOBBLY = ('Wobbly, a small floppy yellow rag-doll character with a round head, b
           'thin wobbly arms and legs, clumsy and goofy')
 BOB = ("Bob, Wobbly's friend, a small blue rag-doll character with a round head, a friendly grin, "
        'stitched seams')
-STYLE = ('Pixar-style 3D animated feature film render, bright colorful playful world, soft cinematic '
+STYLE = ('Pixar-style 3D animated feature film render, bright colorful playful world, soft cARCKHÉtic '
          'lighting, warm saturated colors, comedic')
 
 ANCORAS = [

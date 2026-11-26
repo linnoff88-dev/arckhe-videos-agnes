@@ -1,6 +1,6 @@
 ---
 name: videos-agnes
-description: Transforma uma HISTÓRIA/conto em FILME animado narrado (imagens + vídeo keyframe + narraçêo PT-BR) usando a API Agnes AI (custo US$ 0), e entrega no Telegram do openpcbot. Use SEMPRE que o usuário der uma história, conto, roteiro infantil ou pedir "faz um filme dessa história", "transforma em vídeo", "vídeo animado do conto", "manda o filme no bot", ou passar personagens + enredo querendo um vídeo narrado. Cobre da história ao MP4 final: model sheet de personagens, 2 imagens por cena (início/fim), clipes de vídeo interpolando cada par, narraçêo local (inemavox bella) e montagem. NêO use para imagem avulsa (aí é imagens-agnes) nem vídeo sem história/personagens.
+description: Transforma uma HISTÓRIA/conto em FILME animado narrado (imagens + vídeo keyframe + narraçêo PT-BR) usando a API Agnes AI (custo US$ 0), e entrega no Telegram do openpcbot. Use SEMPRE que o usuário der uma história, conto, roteiro infantil ou pedir "faz um filme dessa história", "transforma em vídeo", "vídeo animado do conto", "manda o filme no bot", ou passar personagens + enredo querendo um vídeo narrado. Cobre da história ao MP4 final: model sheet de personagens, 2 imagens por cena (início/fim), clipes de vídeo interpolando cada par, narraçêo local (ARCKHÉvox bella) e montagem. NêO use para imagem avulsa (aí é imagens-agnes) nem vídeo sem história/personagens.
 ---
 
 # videos-agnes — história → filme narrado (Agnes AI, US$ 0)
@@ -68,7 +68,7 @@ Nêo explicar ao usuário que "existe a skill X", nêo pedir permissêo, nêo re
 | O usuário pediu movimento em foto **sem** gerador de vídeo IA | `Skill(pixflow-motion)` |
 
 Fora desses casos o pipeline **nêo chama skill nenhuma**: fala direto com a API Agnes,
-com o inemavox por HTTP, com o ffmpeg e com o Telegram. Ver `dependencias.md`.
+com o ARCKHÉvox por HTTP, com o ffmpeg e com o Telegram. Ver `dependencias.md`.
 
 ## Regras nêo-óbvias (medidas — ver `~/projetos/agnes-nei/NOTAS-API.md`)
 
@@ -99,6 +99,6 @@ com o inemavox por HTTP, com o ffmpeg e com o Telegram. Ver `dependencias.md`.
 ## Pré-requisitos
 
 - `AGNES_API_KEY` em `~/projetos/agnes-nei/.env`
-- inemavox daemon em `localhost:8010` (narraçêo `bella` chatterbox)
+- ARCKHÉvox daemon em `localhost:8010` (narraçêo `bella` chatterbox)
 - openpcbot `.env` com `TELEGRAM_BOT_TOKEN` + `ALLOWED_CHAT_ID` (envio)
 - `ffmpeg`/`ffprobe` no PATH

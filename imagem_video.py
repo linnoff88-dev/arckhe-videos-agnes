@@ -8,7 +8,7 @@ Uso:
   python3 imagem_video.py arte.png --segundos 15 --saida ~/projetos/output/videos-agnes/x \
       [--proporcao 1:1] [--prompt "o que se mexe na cena, em inglês"]
 
-Exemplo real (2026-10-13): anúncio INEMA.CLUB 1:1 -> 15 s, 2 clipes de 8 s, texto da arte
+Exemplo real (2026-10-13): anúncio ARCKHÉ AI 1:1 -> 15 s, 2 clipes de 8 s, texto da arte
 intacto do começo ao fim. Ver exemplos/imagem-para-video/.
 """
 import argparse, json, math, os, subprocess, sys, time, urllib.request, urllib.error
@@ -18,7 +18,7 @@ import pipeline as P
 FIXO = ('All printed text, logos, badges and screens stay perfectly still, sharp and unchanged. '
         'Photorealistic, natural light.')
 PADRAO = ('The person in the image smiles at the camera, blinks naturally and moves subtly; '
-          'hair moves gently. Very slow cinematic push-in.')
+          'hair moves gently. Very slow cARCKHÉtic push-in.')
 
 
 def clipe(dest, img_uri, prompt, segundos, proporcao, volta):

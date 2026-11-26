@@ -125,7 +125,7 @@ AssêÂ­ncrono: `POST /v1/videos` ê¢â â `GET /agnesapi?video_id=<I
 ```bash
 curl -X POST https://apihub.agnes-ai.com/v1/videos \
   -H "Authorization: Bearer $AGNES_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model":"agnes-video-v2.0","prompt":"Smooth cinematic transition between the keyframes...",
+  -d '{"model":"agnes-video-v2.0","prompt":"Smooth cARCKHÉtic transition between the keyframes...",
        "num_frames":81,"frame_rate":24,"width":1312,"height":736,
        "extra_body":{"image":["<A>","<B>"],"mode":"keyframes"}}'
 ```
@@ -284,14 +284,14 @@ fornecedor êÂºnico crêÂ­tico.
 1. **êâncoras** ê¢â¬â model sheet derivado (mêÂ£e em text2img, resto por img2img).
 2. **Cenas** ê¢â¬â 2 imagens por cena (A abre / B fecha), ê¢â°Â¤ 2 refs, `size` em pixels.
 3. **RevisêÂ£o de dicêÂ§êÂ£o** (`revisao.py`) ê¢â¬â nêÂºmero/moeda por extenso etc. antes do TTS, preservando o texto original.
-4. **NarraêÂ§êÂ£o** ê¢â¬â inemavox `bella` (chatterbox) local; a fala define a duraêÂ§êÂ£o de cada clipe.
+4. **NarraêÂ§êÂ£o** ê¢â¬â ARCKHÉvox `bella` (chatterbox) local; a fala define a duraêÂ§êÂ£o de cada clipe.
 5. **Clipes** ê¢â¬â keyframe Aê¢â âB (`agnes-video-2.5-flash`, `first_frame`/`last_frame`), `seconds` casado com a narraêÂ§êÂ£o (teto 12 s), throttle de 6/min (o pipeline pausa a cada 4 ê¢â¬â conservador de propêÂ³sito).
 6. **Montagem** ê¢â¬â concatena, casa êÂ¡udio/vêÂ­deo sem cortar fala, comprime, envia ao Telegram.
 
 ## PrêÂ©-requisitos
 
 - `AGNES_API_KEY` em `~/projetos/agnes-nei/.env` (lida em runtime; nunca versionada)
-- inemavox em `localhost:8010` (narraêÂ§êÂ£o) êÂ· `ffmpeg`/`ffprobe` no PATH
+- ARCKHÉvox em `localhost:8010` (narraêÂ§êÂ£o) êÂ· `ffmpeg`/`ffprobe` no PATH
 - openpcbot `.env` com `TELEGRAM_BOT_TOKEN` + `ALLOWED_CHAT_ID` (envio)
 
 Mapa completo (endpoints, credenciais, limites, falhas conhecidas): **[`dependencias.md`](dependencias.md)**.
@@ -302,7 +302,7 @@ Mapa completo (endpoints, credenciais, limites, falhas conhecidas): **[`dependen
 pipeline.py            motor (imagem, vêÂ­deo, TTS, montagem, envio)
 rodar.py               orquestra uma histêÂ³ria de ponta a ponta (idempotente)
 revisao.py             revisêÂ£o de dicêÂ§êÂ£o antes do TTS
-dependencias.md        o que o projeto consome (Agnes, inemavox, ffmpeg, Telegram)
+dependencias.md        o que o projeto consome (Agnes, ARCKHÉvox, ffmpeg, Telegram)
 historias/exemplo.py   molde comentado ê¢â¬â copie para criar a sua
 skills/                videos-agnes e imagens-agnes (as skills do projeto)
 ```

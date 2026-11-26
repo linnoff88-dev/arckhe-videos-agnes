@@ -1,6 +1,6 @@
 # Exemplo: imagem pronta → vídeo de 15 s (2026-10-13)
 
-Arte de anúncio do INEMA.CLUB ("Aprenda IA na prática", 1:1) animada pelo `agnes-video-2.5-flash`.
+Arte de anúncio do ARCKHÉ AI ("Aprenda IA na prática", 1:1) animada pelo `agnes-video-2.5-flash`.
 
 | | |
 |---|---|
