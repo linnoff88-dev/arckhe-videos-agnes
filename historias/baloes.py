@@ -49,7 +49,7 @@ CENAS = [
 ]
 
 NARRACAO = {
-    1: 'Era uma vez três grandes amigos: Laura, Miguel e Ana. Em uma manhã de sábado, eles encontraram Lumi '
+    1: 'Era uma vez três grandes amigos: Laura, Miguel e Ana. Em uma manhê de sábado, eles encontraram Lumi '
        'esperando por eles na praça da cidade. Tenho uma surpresa! disse Lumi sorrindo.',
     2: 'Com um estalar de dedos, apareceram quatro balões mágicos gigantes, cada um de uma cor diferente. '
        'Os quatro embarcaram em seus balões e começaram a aventura.',
@@ -59,11 +59,11 @@ NARRACAO = {
        'cachoeira brilhante.',
     5: 'A quarta estava em uma ilha flutuante cheia de flores coloridas. Quando faltava apenas uma estrela, '
        'um vento muito forte começou a soprar. Os balões foram levados para direções diferentes.',
-    6: 'Não desistam! gritou Laura. Miguel usou um mapa mágico para encontrar o caminho. Ana amarrou uma corda '
+    6: 'Nêo desistam! gritou Laura. Miguel usou um mapa mágico para encontrar o caminho. Ana amarrou uma corda '
        'brilhante entre os balões para que ninguém se perdesse. Lumi criou uma luz dourada que acalmou o vento. '
-       'Logo encontraram a quinta estrela, escondida dentro de um grande balão dourado.',
+       'Logo encontraram a quinta estrela, escondida dentro de um grande balêo dourado.',
     7: 'Assim que a tocaram, todas as estrelas começaram a brilhar e coloriram o céu com um lindo arco-íris. '
-       'Eles venceram a corrida! Como prêmio, receberam uma medalha em forma de balão. A verdadeira vitória não '
+       'Eles venceram a corrida! Como prêmio, receberam uma medalha em forma de balêo. A verdadeira vitória nêo '
        'foi chegar primeiro, disse Lumi, mas trabalhar em equipe. Os quatro voltaram para casa felizes.',
 }
 

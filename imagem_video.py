@@ -2,7 +2,7 @@
 
 O 2.5-flash faz no máximo 12 s por clipe. Para passar disso, gera vários clipes que
 COMEÇAM E TERMINAM na própria imagem (first_frame = last_frame = imagem), o que deixa
-a emenda invisível; o último clipe termina livre. Depois corta na duração pedida.
+a emenda invisível; o último clipe termina livre. Depois corta na duraçêo pedida.
 
 Uso:
   python3 imagem_video.py arte.png --segundos 15 --saida ~/projetos/output/videos-agnes/x \
@@ -82,7 +82,7 @@ def main():
         # todos voltam à imagem, menos o último: emenda invisível
         c = clipe(f'{o.saida}/clipe-{i+1:02d}.mp4', uri, o.prompt, seg, o.proporcao, volta=i < n - 1)
         if not c:
-            sys.exit(f'❌ clipe {i+1} não saiu')
+            sys.exit(f'❌ clipe {i+1} nêo saiu')
         partes.append(c)
     final = f'{o.saida}/video-{int(o.segundos)}s.mp4'
     ent = sum((['-i', p] for p in partes), [])

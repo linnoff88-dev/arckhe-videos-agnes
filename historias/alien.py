@@ -68,19 +68,19 @@ NARRACAO = {
     1: 'Era uma vez uma menina chamada Lívia. Ela tinha dois amigos que se chamavam Lucas e Maria. '
        'Lívia era uma menina que amava aliens, Maria amava filmes de terror, e Lucas gostava muito de animais.',
     2: 'Um certo dia, Lívia e seus amigos ouviram um barulho no mato.',
-    3: 'Lucas achava que era um animal machucado, então foi ver o que era.',
+    3: 'Lucas achava que era um animal machucado, entêo foi ver o que era.',
     4: 'Um tempo depois elas ficaram preocupadas e foram ver o que tinha acontecido. Quando o acharam, '
        'ele disse para elas seguirem ele.',
     5: 'Ele mostrou que tinha uma nave alien, com um alienígena machucado.',
     6: 'Eles o levaram para casa e cuidaram dele.',
     7: 'Quando ele melhorou, ficaram todos muito felizes.',
-    8: 'Foram consertar a nave. Só que o que eles não sabiam é que tinha um cientista os observando.',
+    8: 'Foram consertar a nave. Só que o que eles nêo sabiam é que tinha um cientista os observando.',
     9: 'Quando eles viram, já era tarde: o cientista pegou e sumiu com o alien.',
     10: 'Dias depois eles viram o cientista caminhando, e o seguiram.',
     11: 'Logo acharam o laboratório.',
     12: 'E resgataram o alien, seu amigo.',
-    13: 'Quando voltaram para casa, a mãe de Lívia fez um monte de biscoitos e distribuiu para as crianças e o alien.',
-    14: 'Logo o alien foi consertar a sua nave, mas não conseguiu. Então chamou sua família, que os buscaram. '
+    13: 'Quando voltaram para casa, a mêe de Lívia fez um monte de biscoitos e distribuiu para as crianças e o alien.',
+    14: 'Logo o alien foi consertar a sua nave, mas nêo conseguiu. Entêo chamou sua família, que os buscaram. '
         'E às vezes o alien os visita.',
 }
 

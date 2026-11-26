@@ -1,4 +1,4 @@
-"""Semeia o estado.json de uma CONTINUAÇÃO com as âncoras (base64) do filme original,
+"""Semeia o estado.json de uma CONTINUAÇêO com as âncoras (base64) do filme original,
 para os personagens serem os mesmos. Uso: python3 seed_ancoras.py <original> <sequel>"""
 import base64, json, os, sys
 

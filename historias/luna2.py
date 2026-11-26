@@ -1,4 +1,4 @@
-# "Luna e o Segredo do Oceano" — CONTINUAÇÃO de luna.py
+# "Luna e o Segredo do Oceano" — CONTINUAÇêO de luna.py
 # Reusa Luna e a sereia (âncoras semeadas de output/luna). Tema: cuidar do oceano.
 
 TITULO = 'Luna e o Segredo do Oceano'

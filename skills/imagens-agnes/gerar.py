@@ -1,8 +1,8 @@
-"""imagens-agnes — CLI de geração de imagem (Agnes AI, agnes-image-2.1-flash, US$ 0).
+"""imagens-agnes — CLI de geraçêo de imagem (Agnes AI, agnes-image-2.1-flash, US$ 0).
 
 Uso:
   python3 gerar.py "a red fox in a snowy forest, cinematic"           # text2img 16:9
-  python3 gerar.py "..." -o saida.png --ratio 1:1 --size 2K           # quadro/resolução
+  python3 gerar.py "..." -o saida.png --ratio 1:1 --size 2K           # quadro/resoluçêo
   python3 gerar.py "..." --ref base.png                               # img2img (1-2 refs)
   python3 gerar.py "..." --ref a.png --ref b.png -o out.png           # 2 refs (teto útil)
 
@@ -12,7 +12,7 @@ import argparse, base64, json, os, struct, sys, time, urllib.request, urllib.err
 
 API = 'https://apihub.agnes-ai.com/v1/images/generations'
 
-# tabela de dimensões (16:9 e 1:1 confirmados por medição; demais conforme doc)
+# tabela de dimensões (16:9 e 1:1 confirmados por mediçêo; demais conforme doc)
 DIMS = {
     '1:1': {'1K': '1024x1024', '2K': '2048x2048', '3K': '3072x3072', '4K': '4096x4096'},
     '16:9': {'1K': '1312x736', '2K': '2624x1472', '3K': '3936x2208', '4K': '5248x2944'},
@@ -39,7 +39,7 @@ def key():
     for line in open(ENV):
         if line.startswith('AGNES_API_KEY='):
             return line.strip().split('=', 1)[1]
-    raise SystemExit('AGNES_API_KEY não encontrada em ' + ENV)
+    raise SystemExit('AGNES_API_KEY nêo encontrada em ' + ENV)
 
 
 def data_uri(path):
@@ -50,7 +50,7 @@ def gerar(prompt, dest, ratio='16:9', size='1K', refs=None, tent=6):
     if refs and len(refs) > 2:
         print('⚠️  mais de 2 refs saturam e destroem a imagem (teto útil = 2). Usando as 2 primeiras.')
         refs = refs[:2]
-    # size em pixels explícitos: em img2img o `ratio` é ignorado; pixels não são.
+    # size em pixels explícitos: em img2img o `ratio` é ignorado; pixels nêo sêo.
     px = DIMS.get(ratio, DIMS['16:9']).get(size, DIMS[ratio]['1K'])
     body = {'model': 'agnes-image-2.1-flash', 'prompt': prompt,
             'size': px, 'extra_body': {'response_format': 'url'}}
@@ -74,7 +74,7 @@ def gerar(prompt, dest, ratio='16:9', size='1K', refs=None, tent=6):
         except urllib.error.HTTPError as e:
             msg = e.read()[:120].decode(errors='ignore')
             print(f'   tent {t}: HTTP {e.code} {msg}')
-            if e.code == 400:      # filtro de conteúdo ou prompt inválido — retry não ajuda
+            if e.code == 400:      # filtro de conteúdo ou prompt inválido — retry nêo ajuda
                 print('   ⚠️ 400 costuma ser o filtro de conteúdo (pior em PT). Tente reformular em INGLÊS.')
                 return None
             time.sleep(4 * t)
@@ -87,12 +87,12 @@ def gerar(prompt, dest, ratio='16:9', size='1K', refs=None, tent=6):
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
-    ap.add_argument('prompt', help='descrição em INGLÊS (PT apanha do filtro de conteúdo)')
+    ap.add_argument('prompt', help='descriçêo em INGLÊS (PT apanha do filtro de conteúdo)')
     ap.add_argument('-o', '--out', default='saida.png')
     ap.add_argument('--ratio', default='16:9', choices=list(DIMS) + ['2:3', '3:2', '21:9'])
     ap.add_argument('--size', default='1K', choices=['1K', '2K', '3K', '4K'])
     ap.add_argument('--ref', action='append', help='imagem de referência (PNG local ou URL). Até 2.')
     a = ap.parse_args()
     if a.size in ('3K', '4K'):
-        print('⚠️  3K/4K: mais lento e com mais 503; 4K (>10MB) NÃO serve como referência depois.')
+        print('⚠️  3K/4K: mais lento e com mais 503; 4K (>10MB) NêO serve como referência depois.')
     gerar(a.prompt, a.out, a.ratio, a.size, a.ref)

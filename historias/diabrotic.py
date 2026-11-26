@@ -1,9 +1,9 @@
-# "A Maldição da Família Diabrotic"
+# "A Maldiçêo da Família Diabrotic"
 # Amora (cabelo roxo fluorescente) e Lila (cabelo azul marinho), irmas lacadoras.
 # Nota: a historia tem clima de terror leve (potreiro macabro, maldicao) — mantido, mas
 # tratado como conto de fadas: sem horror grafico.
 
-TITULO = 'A Maldição da Família Diabrotic'
+TITULO = 'A Maldiçêo da Família Diabrotic'
 LEGENDA = ('A Maldicao da Familia Diabrotic\n'
            '12 cenas · imagens agnes-image-2.1-flash · video keyframes agnes-video-v2.0 · '
            'narracao bella local. Custo US$ 0.')
@@ -68,20 +68,20 @@ CENAS = [
 ]
 
 NARRACAO = {
-    1: 'Era uma vez uma menina de cabelo roxo fluorescente, Amora, e sua irmã de cabelos azuis marinhos, Lila. '
+    1: 'Era uma vez uma menina de cabelo roxo fluorescente, Amora, e sua irmê de cabelos azuis marinhos, Lila. '
        'Elas amavam laçar.',
-    2: 'Porém sua família tinha uma maldição: em todo rodeio que elas iam, se elas não ganhassem, '
-       'uma coisa horrível iria acontecer. A maldição era por causa de seus laços e encilhas, que não podiam ser '
-       'vendidos ou dados para alguém que não fosse filho ou filha, porque era passado de geração em geração '
+    2: 'Porém sua família tinha uma maldiçêo: em todo rodeio que elas iam, se elas nêo ganhassem, '
+       'uma coisa horrível iria acontecer. A maldiçêo era por causa de seus laços e encilhas, que nêo podiam ser '
+       'vendidos ou dados para alguém que nêo fosse filho ou filha, porque era passado de geraçêo em geraçêo '
        'da família Diabrotic.',
     3: 'Até que, em um rodeio no parque mais bonito e limpo de laço, em Madrid, na Espanha, elas se inscreveram '
-       'para laçar laço irmão, que só irmãos ou irmãs podiam ir.',
-    4: 'Elas estavam com medo de não ganhar ou acertar, mas mesmo assim foram. Chegou a hora delas laçarem. '
+       'para laçar laço irmêo, que só irmêos ou irmês podiam ir.',
+    4: 'Elas estavam com medo de nêo ganhar ou acertar, mas mesmo assim foram. Chegou a hora delas laçarem. '
        'De três, a Amora acertou as três.',
-    5: 'Mas a Lila só acertou uma. Então elas sabiam que iriam pagar a maldição quando chegassem em casa.',
+    5: 'Mas a Lila só acertou uma. Entêo elas sabiam que iriam pagar a maldiçêo quando chegassem em casa.',
     6: 'Elas foram deixar os cavalos no potreiro, que era macabro. Parecia cena de filme de terror, '
        'com árvores mortas e insetos.',
-    7: 'Mas a maldição chegou antes do esperado. Elas foram rodeadas por uma fumaça azul e roxa, '
+    7: 'Mas a maldiçêo chegou antes do esperado. Elas foram rodeadas por uma fumaça azul e roxa, '
        'da cor de seus cabelos. Lila foi transformada em uma bezerra, e Amora em uma potra.',
     8: 'Ali elas passaram dois meses na forma de animais.',
     9: 'Até que, do nada, um homem apareceu, falou umas palavras, e a mesma fumaça rodeou elas de novo '

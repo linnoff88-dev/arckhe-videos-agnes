@@ -1,5 +1,5 @@
-# "A Corrida dos Balões: A Grande Tempestade" — CONTINUAÇÃO de baloes.py
-# Reusa o trio (Laura, Miguel, Ana) + Lumi. Novo desafio: uma tempestade e ajudar outro balão.
+# "A Corrida dos Balões: A Grande Tempestade" — CONTINUAÇêO de baloes.py
+# Reusa o trio (Laura, Miguel, Ana) + Lumi. Novo desafio: uma tempestade e ajudar outro balêo.
 
 TITULO = 'A Corrida dos Balões: A Grande Tempestade'
 LEGENDA = ('A Corrida dos Baloes: A Grande Tempestade (continuacao)\n'
@@ -37,11 +37,11 @@ CENAS = [
 NARRACAO = {
     1: 'Os amigos começaram uma nova Corrida dos Balões, animados. Mas, no meio do caminho, nuvens escuras '
        'se formaram depressa sobre o Vale das Nuvens. Era uma grande tempestade!',
-    2: 'O vento e a chuva balançavam os balões. De repente, eles viram outra criança sozinha, presa num balão '
+    2: 'O vento e a chuva balançavam os balões. De repente, eles viram outra criança sozinha, presa num balêo '
        'rasgado, perdendo altura e pedindo socorro.',
     3: 'Sem pensar duas vezes, o trio decidiu abandonar a corrida para salvar o desconhecido. Lumi criou uma '
        'bolha dourada de luz para proteger todos da tempestade.',
-    4: 'Com muito cuidado, eles puxaram a criança perdida para dentro do balão. Nesse instante, a tempestade '
+    4: 'Com muito cuidado, eles puxaram a criança perdida para dentro do balêo. Nesse instante, a tempestade '
        'passou e um lindo arco-íris duplo surgiu no céu.',
     5: 'Todos comemoraram juntos. A verdadeira vitória, disse Lumi, é ajudar quem precisa. E voltaram para casa '
        'com um novo amigo, formando um grupo ainda maior.',

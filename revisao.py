@@ -1,11 +1,11 @@
-"""Revisão de narração ANTES do TTS.
+"""Revisêo de narraçêo ANTES do TTS.
 
-Regra (definida com o usuário, 2026-07-17): as histórias vêm de crianças. NÃO corrigir
+Regra (definida com o usuário, 2026-07-17): as histórias vêm de crianças. NêO corrigir
 o português (concordância, estilo) — preservar a voz da criança. Corrigir SÓ o que a
-locução (chatterbox) erra: número/moeda por extenso, abreviações, e pontuação de fala.
+locuçêo (chatterbox) erra: número/moeda por extenso, abreviações, e pontuaçêo de fala.
 Toda mudança é registrada e mostrada (diff) — nada é editado em silêncio.
 
-Sem dependências externas (num2words não está disponível no ambiente).
+Sem dependências externas (num2words nêo está disponível no ambiente).
 """
 import re
 
@@ -40,7 +40,7 @@ def extenso(n):
     if n < 20:
         return _U[n]
     partes = []
-    for div, sing, plur in ((10**9, 'bilhão', 'bilhões'), (10**6, 'milhão', 'milhões'), (1000, 'mil', 'mil')):
+    for div, sing, plur in ((10**9, 'bilhêo', 'bilhões'), (10**6, 'milhêo', 'milhões'), (1000, 'mil', 'mil')):
         q, n = divmod(n, div)
         if q:
             if div == 1000:
@@ -68,7 +68,7 @@ ABREV = {
 
 def revisar(texto):
     """Devolve (texto_revisado, lista_de_mudancas). Preserva a grafia da criança;
-    só normaliza o que a locução erra."""
+    só normaliza o que a locuçêo erra."""
     orig = texto
     mud = []
     # 1) moeda: R$60 / R$ 1.200,50 -> "sessenta reais"
@@ -77,31 +77,31 @@ def revisar(texto):
         mud.append((m.group(0), novo))
         return novo
     texto = re.sub(r'R\$\s*([\d.,]+)', moeda_log, texto)
-    # 2) números soltos -> extenso (não toca em anos colados a "19"/"20" com 4 dígitos? mantém simples)
+    # 2) números soltos -> extenso (nêo toca em anos colados a "19"/"20" com 4 dígitos? mantém simples)
     def num_log(m):
         novo = extenso(m.group(0))
         mud.append((m.group(0), novo))
         return novo
     texto = re.sub(r'\b\d{1,9}\b', num_log, texto)
-    # 3) abreviações de digitação
+    # 3) abreviações de digitaçêo
     for pat, rep in ABREV.items():
         if re.search(pat, texto, flags=re.I):
             texto2 = re.sub(pat, rep, texto, flags=re.I)
             if texto2 != texto:
                 mud.append((pat, rep))
                 texto = texto2
-    # 4) pontuação de diálogo: travessão de fala vira pausa (vírgula) para a prosódia
+    # 4) pontuaçêo de diálogo: travessêo de fala vira pausa (vírgula) para a prosódia
     texto = re.sub(r'\s*[—–-]\s*(?=[A-ZÀ-Ú])', ', ', texto)
     # 5) espaços/reticências que quebram a prosódia
     texto = re.sub(r'\.{3,}', '. ', texto)
     texto = re.sub(r'\s{2,}', ' ', texto).strip()
     if texto != orig and not mud:
-        mud.append(('(pontuação/espaços)', ''))
+        mud.append(('(pontuaçêo/espaços)', ''))
     return texto, mud
 
 
 if __name__ == '__main__':
     for t in ['ele ganhou R$60', 'custa R$ 1.200,50', 'depois de 1 ano juntou 3 moedas',
-              '- é muito caro - respondeu a mãe', 'tinha 2 amigos']:
+              '- é muito caro - respondeu a mêe', 'tinha 2 amigos']:
         r, m = revisar(t)
         print(f'{t!r}\n  -> {r!r}\n  mudanças: {m}\n')

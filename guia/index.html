@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>videos-agnes — história vira filme narrado, de graça</title>
-<meta name="description" content="Pipeline que transforma uma história/conto em filme animado narrado usando a API Agnes AI (imagens + vídeo keyframe + narração local). Custo US$ 0.">
+<meta name="description" content="Pipeline que transforma uma história/conto em filme animado narrado usando a API Agnes AI (imagens + vídeo keyframe + narraçêo local). Custo US$ 0.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -132,7 +132,7 @@
     <div>
       <span class="chip">História → filme narrado</span>
       <h1>Um conto vira <span class="amb">filme animado</span> narrado, de graça.</h1>
-      <p class="lead">Você dá a história e os personagens. Ele devolve o vídeo pronto, com voz — imagens, cenas animadas e narração, tudo pela API Agnes AI a custo US$ 0.</p>
+      <p class="lead">Você dá a história e os personagens. Ele devolve o vídeo pronto, com voz — imagens, cenas animadas e narraçêo, tudo pela API Agnes AI a custo US$ 0.</p>
       <div class="cta">
         <a class="btn" href="#guia">Começar o guia</a>
         <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-videos-agnes" target="_blank" rel="noopener">Ver no GitHub</a>
@@ -144,12 +144,12 @@
 
 <section id="oque"><div class="wrap">
   <span class="chip">O que é</span>
-  <h2>Da história ao MP4, sem editar nada à mão</h2>
+  <h2>Da história ao MP4, sem editar nada à mêo</h2>
   <p class="sub">Um pipeline que lê o conto, desenha os personagens, gera duas imagens por cena (início e fim), anima cada par em vídeo, narra em português e monta o filme. Duas skills acompanham o projeto: <b>videos-agnes</b> (história → filme) e <b>imagens-agnes</b> (imagem avulsa).</p>
   <div class="grid g3">
-    <div class="card"><h3>💸 Custo US$ 0</h3><p>Imagens (agnes-image-2.1-flash) e vídeo (agnes-video-2.5-flash; o v2.0 saiu da API em out/2026) pela API Agnes AI, sem cobrança por geração. Narração roda local.</p></div>
-    <div class="card"><h3>🎭 Personagem consistente</h3><p>Model sheet por personagem: uma âncora-mãe e as demais vistas derivadas dela, para o mesmo rosto atravessar as cenas.</p></div>
-    <div class="card"><h3>🗣️ Narração casada</h3><p>A voz é gerada antes; cada clipe dura exatamente a fala da cena. Revisão de dicção corrige número e moeda por extenso antes do TTS.</p></div>
+    <div class="card"><h3>💸 Custo US$ 0</h3><p>Imagens (agnes-image-2.1-flash) e vídeo (agnes-video-2.5-flash; o v2.0 saiu da API em out/2026) pela API Agnes AI, sem cobrança por geraçêo. Narraçêo roda local.</p></div>
+    <div class="card"><h3>🎭 Personagem consistente</h3><p>Model sheet por personagem: uma âncora-mêe e as demais vistas derivadas dela, para o mesmo rosto atravessar as cenas.</p></div>
+    <div class="card"><h3>🗣️ Narraçêo casada</h3><p>A voz é gerada antes; cada clipe dura exatamente a fala da cena. Revisêo de dicçêo corrige número e moeda por extenso antes do TTS.</p></div>
   </div>
 </div></section>
 
@@ -160,16 +160,16 @@
   <div class="flow">
     <span>Âncoras (model sheet)</span><span class="arr">→</span>
     <span>2 imagens por cena</span><span class="arr">→</span>
-    <span>Revisão de dicção</span><span class="arr">→</span>
-    <span>Narração (bella)</span><span class="arr">→</span>
+    <span>Revisêo de dicçêo</span><span class="arr">→</span>
+    <span>Narraçêo (bella)</span><span class="arr">→</span>
     <span>Clipes keyframe A→B</span><span class="arr">→</span>
     <span>Montagem</span><span class="arr">→</span>
     <span>Telegram</span>
   </div>
   <div class="grid g3" style="margin-top:26px">
-    <div class="card"><h3>🖼️ Imagens</h3><p>text2img e img2img com até 2 referências (teto medido — mais que isso satura). Proporção 16:9 via pixels explícitos.</p></div>
-    <div class="card"><h3>🎞️ Vídeo</h3><p>Modo keyframes: cada cena interpola da imagem A para a B. Duração pela regra 8n+1, respeitando o rate limit de 6/min.</p></div>
-    <div class="card"><h3>🔊 Áudio</h3><p>Narração TTS local (inemavox, voz bella/chatterbox), com padding para casar fala e imagem sem cortar palavra.</p></div>
+    <div class="card"><h3>🖼️ Imagens</h3><p>text2img e img2img com até 2 referências (teto medido — mais que isso satura). Proporçêo 16:9 via pixels explícitos.</p></div>
+    <div class="card"><h3>🎞️ Vídeo</h3><p>Modo keyframes: cada cena interpola da imagem A para a B. Duraçêo pela regra 8n+1, respeitando o rate limit de 6/min.</p></div>
+    <div class="card"><h3>🔊 Áudio</h3><p>Narraçêo TTS local (inemavox, voz bella/chatterbox), com padding para casar fala e imagem sem cortar palavra.</p></div>
   </div>
 </div></section>
 
@@ -180,7 +180,7 @@
   <div class="grid g3">
     <div class="card"><h3>Chave Agnes</h3><p>Em <code>~/projetos/agnes-nei/.env</code>, lida em runtime.</p><pre><span class="c"># .env</span>
 AGNES_API_KEY=<span class="s">sua-chave</span></pre></div>
-    <div class="card"><h3>Narração local</h3><p>Daemon inemavox para o TTS.</p><pre><span class="c"># inemavox</span>
+    <div class="card"><h3>Narraçêo local</h3><p>Daemon inemavox para o TTS.</p><pre><span class="c"># inemavox</span>
 <span class="k">localhost:8010</span></pre></div>
     <div class="card"><h3>Vídeo/áudio</h3><p>ffmpeg e ffprobe no PATH para montar o filme.</p><pre><span class="k">ffmpeg -version</span></pre></div>
   </div>
@@ -200,13 +200,13 @@ AGNES_API_KEY=<span class="s">sua-chave</span></pre></div>
 
   <div class="step"><div class="b">2</div><div>
     <h3>Rode a história de exemplo</h3>
-    <p>Gera âncoras, cenas, narração, clipes, monta e envia — tudo de uma vez.</p>
+    <p>Gera âncoras, cenas, narraçêo, clipes, monta e envia — tudo de uma vez.</p>
 <pre><span class="k">python3 rodar.py exemplo</span>  <span class="c"># O Pequeno Robô que Aprendeu a Sonhar</span></pre>
   </div></div>
 
   <div class="step"><div class="b">3</div><div>
     <h3>Escreva a sua história</h3>
-    <p>Copie o molde e preencha personagens, cenas (2 por cena), narração e movimento. Prompts em inglês; narração em português.</p>
+    <p>Copie o molde e preencha personagens, cenas (2 por cena), narraçêo e movimento. Prompts em inglês; narraçêo em português.</p>
 <pre><span class="k">cp historias/exemplo.py historias/minha.py</span>
 <span class="c"># edite TITULO, ANCORAS, CENAS, NARRACAO, MOVIMENTO</span>
 <span class="k">python3 rodar.py minha</span></pre>
@@ -231,7 +231,7 @@ AGNES_API_KEY=<span class="s">sua-chave</span></pre></div>
     <figure><img src="assets/ex2.jpg" alt="Três crianças brincando num quintal"><figcaption>"O Mistério do Alien" — os três amigos, mantidos consistentes por âncora de grupo.</figcaption></figure>
   </div>
   <h3 style="margin-top:34px">Novo: uma imagem pronta vira vídeo de 15 s</h3>
-  <p class="sub">Arte de anúncio do INEMA.CLUB (1:1) animada pelo <code>agnes-video-2.5-flash</code>: 2 clipes de 8 s que começam e terminam na própria imagem, emendados e cortados em 15 s. O texto da arte não deforma.</p>
+  <p class="sub">Arte de anúncio do INEMA.CLUB (1:1) animada pelo <code>agnes-video-2.5-flash</code>: 2 clipes de 8 s que começam e terminam na própria imagem, emendados e cortados em 15 s. O texto da arte nêo deforma.</p>
   <div class="ex">
     <figure><video src="assets/exemplo-imagem-video-15s.mp4" poster="assets/exemplo-imagem-video-poster.jpg" controls muted loop playsinline preload="none" style="width:100%;border-radius:12px"></video><figcaption>O vídeo final (15 s, 720×720, sem áudio).</figcaption></figure>
     <figure><img src="assets/exemplo-imagem-video.jpg" alt="Folha de contato do vídeo, um quadro a cada 2 segundos"><figcaption>Folha de contato: um quadro a cada 2 s — texto, logo e celular firmes do começo ao fim.</figcaption></figure>
@@ -242,12 +242,12 @@ AGNES_API_KEY=<span class="s">sua-chave</span></pre></div>
 <section id="dicas"><div class="wrap">
   <span class="chip">Dicas · API Agnes medida na prática</span>
   <h2>O que ninguém te conta (e a doc erra)</h2>
-  <p class="sub">Aprendido em ~70 chamadas reais. A documentação completa está no <a href="https://github.com/linnoff88-dev/arckhe-videos-agnes#documentação-da-api-agnes-ai-medida-na-prática" target="_blank" rel="noopener">README</a>.</p>
+  <p class="sub">Aprendido em ~70 chamadas reais. A documentaçêo completa está no <a href="https://github.com/linnoff88-dev/arckhe-videos-agnes#documentaçêo-da-api-agnes-ai-medida-na-prática" target="_blank" rel="noopener">README</a>.</p>
   <div class="grid g3">
     <div class="card"><h3>🇬🇧 Prompt em inglês</h3><p>Em português a API bloqueia conteúdo legítimo com HTTP 400. "Usar um galho como alavanca" foi recusado 4× em PT e passou de primeira em EN.</p></div>
     <div class="card"><h3>🔢 No máximo 2 referências</h3><p>Cinco referências destroem a imagem: confete de pixels e o prompt é ignorado. Muitos personagens numa cena? Use uma âncora de grupo (várias pessoas juntas = 1 ref).</p></div>
     <div class="card"><h3>📐 Tamanho em pixels</h3><p>Em img2img o <code>ratio</code> é ignorado (vira quadrado). Peça <code>size:"1312x736"</code> em pixels, sem <code>ratio</code>, para manter 16:9.</p></div>
-    <div class="card"><h3>🔁 Retry sempre</h3><p>~34% das chamadas voltam 503. O retry com backoff recupera quase todas — não é opcional.</p></div>
+    <div class="card"><h3>🔁 Retry sempre</h3><p>~34% das chamadas voltam 503. O retry com backoff recupera quase todas — nêo é opcional.</p></div>
     <div class="card"><h3>🐾 Nada de pose frontal</h3><p>Frontal simétrica duplica cauda/cabeça. Use perfil ou três-quartos e peça "exactly one" no positivo (nunca "no two", que vira atrator).</p></div>
     <div class="card"><h3>🎬 Vídeo: só o 2.5-flash, até 12 s</h3><p>O <code>agnes-video-v2.0</code> saiu da API (503 "no available channel", out/2026). O 2.5-flash usa <code>mode:"keyframe"</code> com <code>first_frame</code>/<code>last_frame</code> e <code>seconds</code> de 4 a 12. Limite de 6 pedidos/min, fila cheia (503) frequente e ~25 min por clipe. Entrega 1280×704 (16:9) ou 704×704 (1:1) — meça com ffprobe.</p></div>
   </div>
@@ -256,12 +256,12 @@ AGNES_API_KEY=<span class="s">sua-chave</span></pre></div>
 <section id="roadmap"><div class="wrap">
   <span class="chip">Roadmap</span>
   <h2>Onde está e para onde vai</h2>
-  <p class="sub">O pipeline nasceu medindo a API na prática — o que a documentação promete versus o que ela entrega.</p>
-  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Pipeline ponta a ponta</strong><span>História → filme narrado, model sheet, revisão de dicção, montagem casada com a fala, envio ao Telegram.</span></div></div>
+  <p class="sub">O pipeline nasceu medindo a API na prática — o que a documentaçêo promete versus o que ela entrega.</p>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Pipeline ponta a ponta</strong><span>História → filme narrado, model sheet, revisêo de dicçêo, montagem casada com a fala, envio ao Telegram.</span></div></div>
   <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Duas skills</strong><span>videos-agnes (filme) e imagens-agnes (imagem avulsa), com todas as regras medidas embutidas.</span></div></div>
-  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Imagem → vídeo</strong><span><code>imagem_video.py</code>: uma arte pronta vira vídeo de qualquer duração em clipes de até 12 s com emenda invisível (out/2026). Pipeline migrado para o agnes-video-2.5-flash.</span></div></div>
-  <div class="phase"><div class="tag">A seguir</div><div class="d"><strong>Identidade mais firme</strong><span>Reduzir a deriva de personagem entre cenas e melhorar rostos humanos e ação forte.</span></div></div>
-  <div class="phase"><div class="tag">A seguir</div><div class="d"><strong>Versão reel</strong><span>Saída 9:16 com legendas e trilha, a partir do mesmo filme.</span></div></div>
+  <div class="phase"><div class="tag">Feito</div><div class="d"><strong>Imagem → vídeo</strong><span><code>imagem_video.py</code>: uma arte pronta vira vídeo de qualquer duraçêo em clipes de até 12 s com emenda invisível (out/2026). Pipeline migrado para o agnes-video-2.5-flash.</span></div></div>
+  <div class="phase"><div class="tag">A seguir</div><div class="d"><strong>Identidade mais firme</strong><span>Reduzir a deriva de personagem entre cenas e melhorar rostos humanos e açêo forte.</span></div></div>
+  <div class="phase"><div class="tag">A seguir</div><div class="d"><strong>Versêo reel</strong><span>Saída 9:16 com legendas e trilha, a partir do mesmo filme.</span></div></div>
   <div class="phase"><div class="tag">Futuro</div><div class="d"><strong>Multi-plano</strong><span>Cada cena em vários planos curtos com corte + referência encadeada (mais limpo que o morph longo). Parado pelos rate limits de vídeo; independente de modelo.</span></div></div>
 </div></section>
 

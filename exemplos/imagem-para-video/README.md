@@ -18,7 +18,7 @@ Arte de anúncio do INEMA.CLUB ("Aprenda IA na prática", 1:1) animada pelo `agn
 3. Emenda 1 → 2 (o 1 termina exatamente onde o 2 começa: na imagem) e corta em 15 s.
 
 Os dois prompts terminam com: *"All printed text, the phone screen, the logo and the blue badge stay
-perfectly still, sharp and unchanged."* Resultado: o texto da arte não deformou em nenhum quadro.
+perfectly still, sharp and unchanged."* Resultado: o texto da arte nêo deformou em nenhum quadro.
 
 ## Refazer com outra imagem
 

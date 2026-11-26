@@ -1,7 +1,7 @@
 # "A Grande Aventura de Wobbly na Cidade Maluca"
 # Personagens (design inventado — o texto só diz "bonequinho amarelo meio molenga"):
 #   Wobbly: boneco de pano amarelo, molenga, atrapalhado. Bob: amigo, boneco azul.
-# Comédia slapstick — muita queda/batida. O humor vai na imagem + narração.
+# Comédia slapstick — muita queda/batida. O humor vai na imagem + narraçêo.
 
 TITULO = 'A Grande Aventura de Wobbly na Cidade Maluca'
 LEGENDA = ('A Grande Aventura de Wobbly na Cidade Maluca\n'
@@ -50,24 +50,24 @@ CENAS = [
                   f'comic happy ending.', ['anc-wobbly']),
 ]
 
-# 6 cenas (A/B) → 6 blocos de narração, o conto redistribuído por cena:
+# 6 cenas (A/B) → 6 blocos de narraçêo, o conto redistribuído por cena:
 NARRACAO = {
     1: 'Era um dia ensolarado na cidade de Wobbly, onde tudo era colorido e divertido. Wobbly, um bonequinho '
        'amarelo meio molenga, acordou animado. Hoje vai ser o melhor dia de todos! disse ele, pulando da cama '
-       'e caindo no chão logo depois.',
-    2: 'Depois de levantar, ele decidiu que queria ficar rico. Então saiu correndo, ou melhor, tropeçando, '
+       'e caindo no chêo logo depois.',
+    2: 'Depois de levantar, ele decidiu que queria ficar rico. Entêo saiu correndo, ou melhor, tropeçando, '
        'pela cidade em busca de trabalho. Primeiro, tentou ser entregador de pizza. Acelerou a moto e acabou '
        'voando por cima de uma cerca!',
     3: 'Mesmo assim, conseguiu entregar a pizza, toda bagunçada, mas entregou! Ufa, ganhei dinheiro! comemorou. '
-       'Com o dinheiro, comprou um carrinho vermelho. Mas dirigir não era fácil: bateu num poste, numa árvore, '
+       'Com o dinheiro, comprou um carrinho vermelho. Mas dirigir nêo era fácil: bateu num poste, numa árvore, '
        'e depois nele mesmo!',
-    4: 'No meio da confusão, encontrou seu amigo Bob. Vamos fazer uma missão secreta? disse Bob. Eles aceitaram '
+    4: 'No meio da confusêo, encontrou seu amigo Bob. Vamos fazer uma missêo secreta? disse Bob. Eles aceitaram '
        'o desafio: encontrar um tesouro escondido na ilha misteriosa. Pegaram um barco e foram navegando, '
-       'até baterem numa pedra. Mas não desistiram! Nadaram até a ilha.',
+       'até baterem numa pedra. Mas nêo desistiram! Nadaram até a ilha.',
     5: 'Depois de muitas quedas, pulos errados e risadas, eles encontraram um baú escondido! Conseguimos! '
        'gritaram juntos. Dentro havia muito dinheiro e roupas especiais!',
     6: 'No final do dia, Wobbly voltou para casa cansado, sujo e feliz. Hoje foi um dia maluco, mas incrível! '
-       'disse ele, caindo na cama e no chão de novo. E assim terminou mais um dia na cidade de Wobbly, '
+       'disse ele, caindo na cama e no chêo de novo. E assim terminou mais um dia na cidade de Wobbly, '
        'onde tudo pode acontecer!',
 }
 

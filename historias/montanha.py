@@ -1,5 +1,5 @@
 # "O Menino Perdido na Montanha"
-# Elenco: Lucas (11), Atlas (são-bernardo de resgate), pais, equipe de resgate.
+# Elenco: Lucas (11), Atlas (sêo-bernardo de resgate), pais, equipe de resgate.
 # Clima Pixar, drama de sobrevivência infantil — sem violência gráfica.
 
 TITULO = 'O Menino Perdido na Montanha'
@@ -15,7 +15,7 @@ ATLAS = ('Atlas, a large Saint Bernard rescue dog with white and brown fur, gent
 PAIS = ("Lucas's parents, an adult man and an adult woman in warm winter jackets, worried and loving")
 RESGATE = ('three mountain rescuers in red jackets with backpacks and trekking poles, professional')
 
-# Model sheet: mãe em text2img; demais vistas derivadas (mesmo indivíduo).
+# Model sheet: mêe em text2img; demais vistas derivadas (mesmo indivíduo).
 ANCORAS = [
     ('anc-lucas', f'Character reference of {LUCAS}, standing in a snowy pine forest, three-quarter view, '
                   f'full body. Plain soft background.', None),
@@ -88,20 +88,20 @@ CENAS = [
 ]
 
 NARRACAO = {
-    1: 'Lucas tinha onze anos e adorava aventuras. Em uma manhã de inverno, ele foi com seus pais conhecer '
+    1: 'Lucas tinha onze anos e adorava aventuras. Em uma manhê de inverno, ele foi com seus pais conhecer '
        'uma montanha coberta de pinheiros. A paisagem era linda: as árvores pareciam tocar o céu, e a neve '
        'começava a cobrir o caminho.',
     2: 'Enquanto seus pais organizavam o acampamento, Lucas viu um pássaro azul voando entre as árvores. '
        'Encantado, resolveu segui-lo para tirar uma fotografia. Vou só até ali, pensou.',
     3: 'Mas o pássaro voou para outra árvore, e outra, levando Lucas cada vez mais longe. Quando percebeu, '
-       'já não conseguia enxergar o acampamento. Pai! Mãe! Apenas o eco respondeu. A neve começou a cair com '
+       'já nêo conseguia enxergar o acampamento. Pai! Mêe! Apenas o eco respondeu. A neve começou a cair com '
        'mais força, e uma névoa espessa tomou conta da montanha.',
     4: 'Lucas caminhou durante horas, chamando pelos pais. Encontrou um espaço entre duas grandes pedras e se '
-       'protegeu do vento, mas não conseguiu acender uma fogueira. A temperatura continuava caindo.',
-    5: 'Quando o dia começou a clarear, Lucas estava fraco e quase não conseguia se levantar. A neve chegava '
+       'protegeu do vento, mas nêo conseguiu acender uma fogueira. A temperatura continuava caindo.',
+    5: 'Quando o dia começou a clarear, Lucas estava fraco e quase nêo conseguia se levantar. A neve chegava '
        'perto dos seus joelhos. Socorro, ele tentou gritar, mas sua voz saiu baixa e rouca.',
-    6: 'De repente, ouviu um som distante. No meio da neblina surgiu uma enorme sombra: era um cão grande, '
-       'de pelo branco e marrom. Um são-bernardo. Seu nome era Atlas, e ele fazia parte de uma equipe de resgate.',
+    6: 'De repente, ouviu um som distante. No meio da neblina surgiu uma enorme sombra: era um cêo grande, '
+       'de pelo branco e marrom. Um sêo-bernardo. Seu nome era Atlas, e ele fazia parte de uma equipe de resgate.',
     7: 'Preso ao corpo do cachorro havia um colete com pequenas bolsas. Lucas encontrou um cobertor térmico e '
        'uma garrafa com uma bebida morna. Ele se enrolou no cobertor e bebeu devagar. O líquido morno aqueceu '
        'seu corpo. Obrigado, Atlas, sussurrou.',
@@ -109,12 +109,12 @@ NARRACAO = {
        'O som agudo atravessou a floresta. Pouco depois, uma resposta surgiu ao longe. Os socorristas tinham escutado.',
     9: 'Minutos depois, três pessoas apareceram entre as árvores, com roupas vermelhas. Encontramos o menino! '
        'Eles envolveram Lucas em cobertores e o colocaram com cuidado em uma maca própria para a neve.',
-    10: 'Quando chegou ao abrigo, Lucas viu seus pais correndo em sua direção. Sua mãe o abraçou com força, e '
-        'seu pai não conseguiu segurar as lágrimas. Eles nunca desistiram de procurá-lo.',
+    10: 'Quando chegou ao abrigo, Lucas viu seus pais correndo em sua direçêo. Sua mêe o abraçou com força, e '
+        'seu pai nêo conseguiu segurar as lágrimas. Eles nunca desistiram de procurá-lo.',
     11: 'Lucas tomou uma sopa quente e descansou perto de uma lareira. Antes de ir embora, ajoelhou-se diante '
         'do cachorro e disse: Você salvou minha vida. Nunca vou me esquecer de você.',
     12: 'Depois daquela aventura, Lucas aprendeu que a montanha podia ser bonita, mas também perigosa. E todos '
-        'os anos ele voltava à montanha para visitar o seu grande amigo Atlas, o corajoso são-bernardo que '
+        'os anos ele voltava à montanha para visitar o seu grande amigo Atlas, o corajoso sêo-bernardo que '
         'apareceu no meio da neve quando ele mais precisava.',
 }
 

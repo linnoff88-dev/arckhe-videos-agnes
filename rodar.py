@@ -9,7 +9,7 @@ Idempotente em cada etapa: reexecutar so refaz o que falta.
 import importlib, json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # chamável de qualquer cwd
 import pipeline as P
-from revisao import revisar   # revisão de dicção ANTES do TTS (preserva a voz da criança)
+from revisao import revisar   # revisêo de dicçêo ANTES do TTS (preserva a voz da criança)
 
 nome = sys.argv[1] if len(sys.argv) > 1 else 'alien'
 H = importlib.import_module(f'historias.{nome}')
@@ -53,17 +53,17 @@ for cid, prompt, refs_ids in H.CENAS:
         S['urls'][cid] = u
         salvar()
 
-# ---------- 3. NARRAÇÃO (define a duração dos clipes) ----------
-print('\n[3/5] NARRAÇÃO (revisada antes do TTS)', flush=True)
+# ---------- 3. NARRAÇêO (define a duraçêo dos clipes) ----------
+print('\n[3/5] NARRAÇêO (revisada antes do TTS)', flush=True)
 S.setdefault('revisao', {})
 for c, texto in sorted(H.NARRACAO.items()):
     wav = f'{D}/narracao/cena-{c:02d}.wav'
     if os.path.exists(wav) and str(c) in S['dur']:
         continue
-    # REVISÃO: só o que a locução erra (número/moeda/abreviação/pontuação). Nunca o português.
+    # REVISêO: só o que a locuçêo erra (número/moeda/abreviaçêo/pontuaçêo). Nunca o português.
     texto_rev, mudancas = revisar(texto)
     if mudancas:
-        print(f'  [cena {c:02d}] revisão:', '; '.join(f'"{a}"→"{b}"' for a, b in mudancas), flush=True)
+        print(f'  [cena {c:02d}] revisêo:', '; '.join(f'"{a}"→"{b}"' for a, b in mudancas), flush=True)
         S['revisao'][str(c)] = [[a, b] for a, b in mudancas]
         salvar()
     d = P.narrar(wav, texto_rev, voz=getattr(H, 'VOZ', 'bella'))
@@ -72,9 +72,9 @@ for c, texto in sorted(H.NARRACAO.items()):
         salvar()
         print(f'  [cena {c:02d}] {d:.1f}s', flush=True)
 total = sum(S['dur'].values())
-print(f'  narração total: {total:.0f}s', flush=True)
+print(f'  narraçêo total: {total:.0f}s', flush=True)
 
-# ---------- 4. CLIPES (keyframe A->B, duração casada com a fala) ----------
+# ---------- 4. CLIPES (keyframe A->B, duraçêo casada com a fala) ----------
 print('\n[4/5] CLIPES', flush=True)
 feitos = 0
 for c in sorted(H.NARRACAO):

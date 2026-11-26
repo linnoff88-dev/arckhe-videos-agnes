@@ -40,7 +40,7 @@ CENAS = [
 
 NARRACAO = {
     1: 'Era uma vez uma menina chamada Luna, que acreditava em sereias. Sempre que ia à praia, ela observava '
-       'o mar com atenção, esperando ver um brilho diferente entre as ondas. Um dia, enquanto caminhava pela '
+       'o mar com atençêo, esperando ver um brilho diferente entre as ondas. Um dia, enquanto caminhava pela '
        'areia, Luna encontrou uma concha muito bonita.',
     2: 'Quando a colocou perto do ouvido, ouviu uma melodia suave que parecia vir do fundo do mar. Curiosa, '
        'ela voltou à praia ao amanhecer.',

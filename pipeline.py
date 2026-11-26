@@ -229,7 +229,7 @@ def _post(url, body, timeout=400, kind=None, amount=1):
 
 
 def _get(url, timeout=120):
-    """GET com fallback por chave (mesmo padrão de _post, mas sem kind/amount)."""
+    """GET com fallback por chave (mesmo padrêo de _post, mas sem kind/amount)."""
     global _KEYS
     last_err = None
     n = len(_KEYS)

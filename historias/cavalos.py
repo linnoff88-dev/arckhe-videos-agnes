@@ -52,13 +52,13 @@ CENAS = [
 
 NARRACAO = {
     1: 'Uma menina muito linda e legal adorava os animais. Ela se chamava Aurora.',
-    2: 'Seu pai tinha um cavalo chamado Índio. Ela ainda não sabia andar muito bem a cavalo.',
-    3: 'Então, seu pai e sua mãe tiveram a ideia de colocá-la em uma escola de equitação.',
-    4: 'A irmã de Aurora tinha uma amiga que sabia cavalgar e era muito legal.',
+    2: 'Seu pai tinha um cavalo chamado Índio. Ela ainda nêo sabia andar muito bem a cavalo.',
+    3: 'Entêo, seu pai e sua mêe tiveram a ideia de colocá-la em uma escola de equitaçêo.',
+    4: 'A irmê de Aurora tinha uma amiga que sabia cavalgar e era muito legal.',
     5: 'O tempo passou, e Aurora aprendeu a andar a cavalo.',
     6: 'Ela cavalgava uma égua chamada Estrela, que era muito veloz.',
     7: 'Aurora também melhorou nos estudos.',
-    8: 'E participou de uma competição de montaria.',
+    8: 'E participou de uma competiçêo de montaria.',
     9: 'Na qual conquistou o segundo lugar.',
     10: 'Ela ainda cavalga por aí.',
 }

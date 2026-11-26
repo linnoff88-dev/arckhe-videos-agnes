@@ -1,4 +1,4 @@
-# "Wobbly e o Robô Perdido" — CONTINUAÇÃO de wobbly.py
+# "Wobbly e o Robô Perdido" — CONTINUAÇêO de wobbly.py
 # Reusa os personagens do 1o filme (âncoras semeadas de output/wobbly) -> ANCORAS vazio.
 # Mesmo tom slapstick.
 
@@ -38,7 +38,7 @@ CENAS = [
 NARRACAO = {
     1: 'Depois da grande aventura, Wobbly e Bob estavam ricos, mas entediados. Queriam uma nova aventura! '
        'Foi quando Wobbly, andando pela cidade, tropeçou em uma coisa estranha no beco.',
-    2: 'Era um pequeno robô, quebrado e tristinho. Vamos consertar ele! disse Wobbly. Então pegou uma chave '
+    2: 'Era um pequeno robô, quebrado e tristinho. Vamos consertar ele! disse Wobbly. Entêo pegou uma chave '
        'enorme e começou a mexer, com faíscas voando pra todo lado.',
     3: 'De repente, o robozinho acendeu e apitou de alegria! Estava consertado! Para comemorar, os três subiram '
        'num carrinho maluco e desceram a ladeira em alta velocidade.',

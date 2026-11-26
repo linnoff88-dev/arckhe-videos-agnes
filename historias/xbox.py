@@ -1,6 +1,6 @@
 # "O Menino que Queria um Xbox"
 # Elenco conforme o autor: Titi (loiro amarelado, olhos verdes, camisa preta, calça jeans, tênis branco)
-#                          Mãe (cabelo castanho, olhos castanhos, casaco verde peludo, calça jeans, chinelo)
+#                          Mêe (cabelo castanho, olhos castanhos, casaco verde peludo, calça jeans, chinelo)
 
 TITULO = 'O Menino que Queria um Xbox'
 LEGENDA = ('O Menino que Queria um Xbox — uma historia infantil\n'
@@ -47,14 +47,14 @@ CENAS = [
 
 NARRACAO = {
     1: 'Um dia, um menino chamado Titi viu um Xbox.',
-    2: 'E falou para a mãe: mãe, me dá um! A mãe respondeu: é muito caro, não dá para comprar. '
+    2: 'E falou para a mêe: mêe, me dá um! A mêe respondeu: é muito caro, nêo dá para comprar. '
        'Você pode começar a vender coisas.',
-    3: 'Ele pensou e falou: vou vender meus brinquedos que não uso mais.',
+    3: 'Ele pensou e falou: vou vender meus brinquedos que nêo uso mais.',
     4: 'Ele montou uma barraquinha e mandou mensagem para os amigos.',
     5: 'E ganhou sessenta reais.',
     6: 'Depois de um ano, ele conseguiu todo o dinheiro.',
-    7: 'Eles procuravam em todos os lugares e não achavam o Xbox. Em casa, triste,',
-    8: 'a mãe falou: bora procurar na internet. Ele concordou. Procuraram, e acharam. Compraram.',
+    7: 'Eles procuravam em todos os lugares e nêo achavam o Xbox. Em casa, triste,',
+    8: 'a mêe falou: bora procurar na internet. Ele concordou. Procuraram, e acharam. Compraram.',
     9: 'Ele esperou.',
     10: 'Quando chegou, ele ficou muito feliz. Fim.',
 }

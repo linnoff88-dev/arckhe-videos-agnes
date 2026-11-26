@@ -6,11 +6,11 @@ LEGENDA = ('O Pequeno Robô que Aprendeu a Sonhar (exemplo)\n'
            'Gerado com videos-agnes · imagens + video keyframe + narracao local. Custo US$ 0.')
 VOZ = 'bella'   # voz do inemavox (chatterbox)
 
-# Descrição fixa dos personagens — repetida literal em toda cena que o personagem aparece.
+# Descriçêo fixa dos personagens — repetida literal em toda cena que o personagem aparece.
 ROBO = ('Biel, a small friendly round robot with a glowing blue screen face, short antenna, '
         'smooth white and orange body')
 
-# ANCORAS: model sheet. A mãe em text2img (deriva_de=None); as demais DERIVADAS dela (mesmo indivíduo).
+# ANCORAS: model sheet. A mêe em text2img (deriva_de=None); as demais DERIVADAS dela (mesmo indivíduo).
 ANCORAS = [
     ('anc-robo', f'Character reference of {ROBO}, standing in a workshop, three-quarter view, full body. '
                  f'Plain soft background.', None),
@@ -24,7 +24,7 @@ CENAS = [
     ('cena-02-b', f'{ROBO} launching the little rocket out the window into the starry sky, joyful.', ['anc-robo']),
 ]
 
-# NARRAÇÃO: texto PT por cena (passa pela revisão de dicção antes do TTS).
+# NARRAÇêO: texto PT por cena (passa pela revisêo de dicçêo antes do TTS).
 NARRACAO = {
     1: 'Era uma vez um pequeno robô chamado Biel, que vivia sozinho numa oficina e olhava as estrelas.',
     2: 'Um dia, Biel construiu um foguete de papel e o lançou para o céu, aprendendo a sonhar.',
