@@ -95,7 +95,7 @@ AGNES_VIDEO_SEC_LIMIT = _int_var('AGNES_VIDEO_SEC_LIMIT', 480) # teto de s/dia d
 
 # ---------- Contador de uso por dia (persistido em usage.json) ----------
 def _usage_path():
-    """usage.json fica AO LADO do .env (C:\\Users\\flori\\Arckhé\\Adaptados\\usage.json)."""
+    """usage.json fica AO LADO do .env (C:\\Users\\flori\\ARCKHÉ\\Adaptados\\usage.json)."""
     p = os.path.dirname(_acha_env())
     return os.path.join(p, 'usage.json')
 

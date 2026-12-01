@@ -2,7 +2,7 @@
 
 De onde este projeto depende para ir de `historias/<nome>.py` até o MP4 narrado.
 Levantado lendo `pipeline.py`, `rodar.py`, `revisao.py` e conferido nos logs de execuçêo
-(`~/projetos/output/videos-agnes/*.log`) em 2026-08-14.
+(`~/projetos/output/arckhe-videos-agnes/*.log`) em 2026-08-14.
 
 ## Mapa rápido
 

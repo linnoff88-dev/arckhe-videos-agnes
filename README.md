@@ -11,7 +11,7 @@ cp historias/exemplo.py historias/minha.py   # e preencha
 python3 rodar.py minha
 
 # NOVO (2026-10-13): imagem pronta -> vêÂ­deo de N segundos
-python3 imagem_video.py arte.png --segundos 15 --proporcao 1:1 --saida ~/projetos/output/videos-agnes/x
+python3 imagem_video.py arte.png --segundos 15 --proporcao 1:1 --saida ~/projetos/output/arckhe-videos-agnes/x
 ```
 
 > ê¢âºâ **2026-10-13: o `agnes-video-v2.0` saiu da API** ê¢â¬â some do `/v1/models` e responde

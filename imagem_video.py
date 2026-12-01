@@ -5,7 +5,7 @@ COMEÇAM E TERMINAM na própria imagem (first_frame = last_frame = imagem), o qu
 a emenda invisível; o último clipe termina livre. Depois corta na duraçêo pedida.
 
 Uso:
-  python3 imagem_video.py arte.png --segundos 15 --saida ~/projetos/output/videos-agnes/x \
+  python3 imagem_video.py arte.png --segundos 15 --saida ~/projetos/output/arckhe-videos-agnes/x \
       [--proporcao 1:1] [--prompt "o que se mexe na cena, em inglês"]
 
 Exemplo real (2026-10-13): anúncio ARCKHÉ AI 1:1 -> 15 s, 2 clipes de 8 s, texto da arte

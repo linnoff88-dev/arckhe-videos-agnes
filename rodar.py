@@ -13,7 +13,7 @@ from revisao import revisar   # revisêo de dicçêo ANTES do TTS (preserva a vo
 
 nome = sys.argv[1] if len(sys.argv) > 1 else 'alien'
 H = importlib.import_module(f'historias.{nome}')
-D = f'/home/nmaldaner/projetos/output/videos-agnes/{nome}'
+D = f'/home/nmaldaner/projetos/output/arckhe-videos-agnes/{nome}'
 for sub in ('', '/video', '/narracao'):
     os.makedirs(D + sub, exist_ok=True)
 

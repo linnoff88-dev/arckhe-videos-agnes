@@ -23,5 +23,5 @@ perfectly still, sharp and unchanged."* Resultado: o texto da arte nêo deformou
 ## Refazer com outra imagem
 
 ```bash
-python3 imagem_video.py arte.png --segundos 15 --proporcao 1:1 --saida ~/projetos/output/videos-agnes/minha-arte
+python3 imagem_video.py arte.png --segundos 15 --proporcao 1:1 --saida ~/projetos/output/arckhe-videos-agnes/minha-arte
 ```

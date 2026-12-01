@@ -5,11 +5,11 @@ description: Transforma uma HISTÓRIA/conto em FILME animado narrado (imagens + 
 
 # videos-agnes — história → filme narrado (Agnes AI, US$ 0)
 
-Projeto: `~/projetos/videos-agnes/` · Saída: `~/projetos/output/videos-agnes/<nome>/`
+Projeto: `~/projetos/arckhe-videos-agnes/` · Saída: `~/projetos/output/arckhe-videos-agnes/<nome>/`
 
 ## Fluxo
 
-Cada história é **um arquivo de spec** em `~/projetos/videos-agnes/historias/<nome>.py`.
+Cada história é **um arquivo de spec** em `~/projetos/arckhe-videos-agnes/historias/<nome>.py`.
 Rodar de ponta a ponta (idempotente — reexecutar só refaz o que falta):
 
 ```bash
@@ -36,7 +36,7 @@ Arte/anúncio/foto que só precisa ganhar movimento ("faz um vídeo de 15 s com 
 
 ```bash
 cd ~/projetos/videos-agnes && python3 imagem_video.py <img> --segundos 15 --proporcao 1:1 \
-    --saida ~/projetos/output/videos-agnes/<nome> [--prompt "movimento em inglês"]
+    --saida ~/projetos/output/arckhe-videos-agnes/<nome> [--prompt "movimento em inglês"]
 ```
 
 Gera clipes de até 12 s que começam e terminam na imagem (emenda invisível), corta na duraçêo e
