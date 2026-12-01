@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .env
-*.png
+# *.png
 *.mp4
 *.wav
 estado.json
