@@ -18,7 +18,7 @@ import pipeline as P
 FIXO = ('All printed text, logos, badges and screens stay perfectly still, sharp and unchanged. '
         'Photorealistic, natural light.')
 PADRAO = ('The person in the image smiles at the camera, blinks naturally and moves subtly; '
-          'hair moves gently. Very slow cARCKHÉtic push-in.')
+          'hair moves gently. Very slow cinematic push-in.')
 
 
 def clipe(dest, img_uri, prompt, segundos, proporcao, volta):

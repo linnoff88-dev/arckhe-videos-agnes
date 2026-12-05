@@ -10,7 +10,7 @@ LUNA = ('Luna, a young girl about eight years old with long wavy dark hair, wear
         'summer dress, curious and gentle')
 SEREIA = ('a beautiful mermaid with long flowing turquoise hair, a shimmering blue-green fish tail, '
           'kind eyes, gentle smile')
-STYLE = ('Pixar-style 3D animated feature film render, soft cARCKHÉtic lighting, warm golden beach light, '
+STYLE = ('Pixar-style 3D animated feature film render, soft cinematic lighting, warm golden beach light, '
          'dreamy magical atmosphere, restrained natural saturation')
 
 ANCORAS = []   # reusadas do filme 1 (anc-luna, anc-sereia)

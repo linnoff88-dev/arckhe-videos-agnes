@@ -1,7 +1,7 @@
 """imagens-agnes — CLI de geraçêo de imagem (Agnes AI, agnes-image-2.1-flash, US$ 0).
 
 Uso:
-  python3 gerar.py "a red fox in a snowy forest, cARCKHÉtic"           # text2img 16:9
+  python3 gerar.py "a red fox in a snowy forest, cinematic"           # text2img 16:9
   python3 gerar.py "..." -o saida.png --ratio 1:1 --size 2K           # quadro/resoluçêo
   python3 gerar.py "..." --ref base.png                               # img2img (1-2 refs)
   python3 gerar.py "..." --ref a.png --ref b.png -o out.png           # 2 refs (teto útil)

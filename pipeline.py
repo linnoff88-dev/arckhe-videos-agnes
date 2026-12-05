@@ -176,7 +176,7 @@ VOX = 'http://localhost:8010'
 FPS, SEED = 24, 12345
 ESPERA_VIDEO = 2700   # teto de polling por clipe (45min). 30min deixava job lento virar buraco no filme
 
-STYLE = ('Pixar-style 3D animated feature film render, soft cARCKHÉtic lighting, warm color palette, '
+STYLE = ('Pixar-style 3D animated feature film render, soft cinematic lighting, warm color palette, '
          'shallow depth of field, restrained natural saturation')
 SO_UM = 'Exactly one of each character, one head each, no duplicates, natural anatomy.'
 MESMO = ('Keep exactly the same characters as in the reference images: same faces, same hair color, '
@@ -299,8 +299,8 @@ def segundos_25(frames):
 
 def gerar_video(dest, kf_a, kf_b, prompt, frames, tentativas=6):
     body = {'model': VIDEO_MODEL,
-            'prompt': f'Smooth cARCKHÉtic transition between the keyframes: {prompt}. '
-                      f'Natural motion, consistent characters and style, cARCKHÉtic camera.',
+            'prompt': f'Smooth cinematic transition between the keyframes: {prompt}. '
+                      f'Natural motion, consistent characters and style, cinematic camera.',
             'mode': 'keyframe', 'seconds': segundos_25(frames), 'n': 1,
             'size': '720P', 'aspect_ratio': ASPECT, 'first_frame': kf_a}
     if kf_b:

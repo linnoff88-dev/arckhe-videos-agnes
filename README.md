@@ -127,7 +127,7 @@ Assíncrono: `POST /v1/videos` → `GET /agnesapi?video_id=<ID>` (`queued`→`in
 ```bash
 curl -X POST https://apihub.agnes-ai.com/v1/videos \
   -H "Authorization: Bearer $AGNES_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model":"agnes-video-v2.0","prompt":"Smooth carckhetic transition between the keyframes...",
+  -d '{"model":"agnes-video-v2.0","prompt":"Smooth cinematic transition between the keyframes...",
        "num_frames":81,"frame_rate":24,"width":1312,"height":736,
        "extra_body":{"image":["<A>","<B>"],"mode":"keyframes"}}'
 ```

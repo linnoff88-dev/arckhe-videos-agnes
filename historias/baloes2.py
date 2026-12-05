@@ -10,7 +10,7 @@ TRIO = ('Laura, a girl with brown braided hair; Miguel, a boy with black curly h
         'blonde hair. Three children about nine years old')
 LUMI = ('Lumi, a small magical glowing fairy guide with sparkling translucent wings, a warm smile, '
         'a trail of golden light')
-STYLE = ('Pixar-style 3D animated feature film render, bright fantasy sky world, soft cARCKHÉtic lighting, '
+STYLE = ('Pixar-style 3D animated feature film render, bright fantasy sky world, soft cinematic lighting, '
          'colorful magical atmosphere, restrained natural saturation')
 
 ANCORAS = []   # reusadas do filme 1 (anc-trio, anc-lumi)
