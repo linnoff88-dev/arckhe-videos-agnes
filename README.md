@@ -1,4 +1,4 @@
-[![arckhe-videos-agnes — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-videos-agnes/)
+[![arckhe-videos-agnes — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-videos-agnes/guia/)
 
 # videos-agnes
 
@@ -24,7 +24,7 @@ python3 imagem_video.py arte.png --segundos 15 --proporcao 1:1 --saida ~/projeto
 ## Exemplo: imagem → vídeo de 15 s (2026-10-13)
 
 Arte de anúncio do ARCKHÉ AI (1:1) virou vídeo de 15 s — ver [`exemplos/imagem-para-video/`](exemplos/imagem-para-video/)
-e o vídeo no [guia](https://linnoff88-dev.github.io/arckhe-videos-agnes/guia/#exemplos).
+e o vídeo no [guia](https://linnoff88-dev.github.io/arckhe-videos-agnes/guia/#exemplos/).
 Como o 2.5-flash faz no máximo 12 s, o `imagem_video.py` gera clipes que **começam e terminam na própria
 imagem** (`first_frame` = `last_frame`), o último termina livre, e emenda tudo: a costura não aparece.
 Texto, logo e tela do celular ficaram firmes. Medido: ~25 min de fila por clipe, 3× `503 video_queue_full`
